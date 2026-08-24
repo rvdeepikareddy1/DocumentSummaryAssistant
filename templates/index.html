@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind AI | Document Summary Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- Background decoration -->
+
+    <div class="background-shape shape-one"></div>
+
+    <div class="background-shape shape-two"></div>
+
+
+    <div class="container">
+
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <header class="header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    ✦
+                </div>
+
+                <span>
+                    DocuMind
+                </span>
+
+            </div>
+
+
+            <div class="ai-badge">
+                ✨ AI Powered
+            </div>
+
+        </header>
+
+
+        <!-- ================================================= -->
+        <!-- HERO SECTION -->
+        <!-- ================================================= -->
+
+        <section class="hero">
+
+            <div class="hero-icon">
+                📄
+            </div>
+
+
+            <h1>
+
+                Turn Documents Into
+
+                <span>
+                    Smart Summaries
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Upload a PDF or image and let AI extract the
+                important information, summarize it, and
+                highlight the key points.
+
+            </p>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- MAIN CARD -->
+        <!-- ================================================= -->
+
+        <main class="main-card">
+
+
+            <!-- ================================================= -->
+            <!-- UPLOAD FORM -->
+            <!-- ================================================= -->
+
+            <form id="summaryForm">
+
+
+                <!-- Upload heading -->
+
+                <div class="section-title">
+
+                    <div>
+
+                        <h2>
+                            Upload your document
+                        </h2>
+
+                        <p>
+                            PDF, PNG, JPG or JPEG
+                        </p>
+
+                    </div>
+
+
+                    <span class="step-number">
+                        01
+                    </span>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- DROP ZONE -->
+                <!-- ================================================= -->
+
+                <div
+                    class="upload-box"
+                    id="dropZone">
+
+
+                    <div class="upload-icon">
+                        ⬆
+                    </div>
+
+
+                    <h3>
+                        Drag & Drop your document
+                    </h3>
+
+
+                    <p>
+                        or choose a file from your computer
+                    </p>
+
+
+                    <label
+                        for="file"
+                        class="choose-btn">
+
+                        Choose File
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept=".pdf,.png,.jpg,.jpeg"
+                        hidden
+                        required
+                    >
+
+
+                    <div class="supported-files">
+
+                        <span>
+                            PDF
+                        </span>
+
+                        <span>
+                            PNG
+                        </span>
+
+                        <span>
+                            JPG
+                        </span>
+
+                        <span>
+                            JPEG
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        id="fileName"
+                        class="file-name">
+
+                        No file selected
+
+                    </p>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SUMMARY OPTIONS -->
+                <!-- ================================================= -->
+
+                <div class="section-title options-title">
+
+                    <div>
+
+                        <h2>
+                            Choose summary length
+                        </h2>
+
+                        <p>
+                            Select how detailed you want your summary
+                        </p>
+
+                    </div>
+
+
+                    <span class="step-number">
+                        02
+                    </span>
+
+                </div>
+
+
+                <div class="summary-options">
+
+
+                    <!-- ================================================= -->
+                    <!-- SHORT -->
+                    <!-- ================================================= -->
+
+                    <label class="summary-card">
+
+                        <input
+                            type="radio"
+                            name="length"
+                            value="short"
+                            checked
+                        >
+
+
+                        <div class="radio-circle"></div>
+
+
+                        <div class="summary-info">
+
+                            <div class="summary-header">
+
+                                <strong>
+                                    Short
+                                </strong>
+
+                                <span class="summary-tag">
+                                    Quick
+                                </span>
+
+                            </div>
+
+
+                            <small>
+
+                                Quick overview with the
+                                most important information.
+
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- ================================================= -->
+                    <!-- MEDIUM -->
+                    <!-- ================================================= -->
+
+                    <label class="summary-card">
+
+                        <input
+                            type="radio"
+                            name="length"
+                            value="medium"
+                        >
+
+
+                        <div class="radio-circle"></div>
+
+
+                        <div class="summary-info">
+
+                            <div class="summary-header">
+
+                                <strong>
+                                    Medium
+                                </strong>
+
+                                <span class="summary-tag">
+                                    Balanced
+                                </span>
+
+                            </div>
+
+
+                            <small>
+
+                                A balanced summary covering
+                                the main ideas and details.
+
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- ================================================= -->
+                    <!-- LONG -->
+                    <!-- ================================================= -->
+
+                    <label class="summary-card">
+
+                        <input
+                            type="radio"
+                            name="length"
+                            value="long"
+                        >
+
+
+                        <div class="radio-circle"></div>
+
+
+                        <div class="summary-info">
+
+                            <div class="summary-header">
+
+                                <strong>
+                                    Long
+                                </strong>
+
+                                <span class="summary-tag">
+                                    Detailed
+                                </span>
+
+                            </div>
+
+
+                            <small>
+
+                                A detailed summary with
+                                supporting information.
+
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- GENERATE BUTTON -->
+                <!-- ================================================= -->
+
+                <button
+                    type="submit"
+                    class="generate-btn">
+
+
+                    <span>
+                        ✨
+                    </span>
+
+
+                    Generate Smart Summary
+
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+
+                </button>
+
+
+            </form>
+
+
+            <!-- ================================================= -->
+            <!-- LOADING -->
+            <!-- ================================================= -->
+
+            <div
+                id="loading"
+                class="loading hidden">
+
+
+                <div class="spinner"></div>
+
+
+                <div>
+
+                    <strong>
+                        Analyzing your document...
+                    </strong>
+
+
+                    <p>
+                        Extracting text and generating your summary
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ERROR -->
+            <!-- ================================================= -->
+
+            <div
+                id="error"
+                class="error hidden">
+
+                ⚠️
+
+                <span></span>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- RESULTS -->
+            <!-- ================================================= -->
+
+            <section
+                id="result"
+                class="result hidden">
+
+
+                <!-- ================================================= -->
+                <!-- SUMMARY -->
+                <!-- ================================================= -->
+
+                <div
+                    class="result-card summary-result">
+
+
+                    <div class="result-heading">
+
+
+                        <div class="result-icon purple">
+                            ✦
+                        </div>
+
+
+                        <div>
+
+                            <h2>
+                                Summary
+                            </h2>
+
+
+                            <p>
+                                AI-generated overview
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div id="summary"></div>
+
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- KEY POINTS -->
+                <!-- ================================================= -->
+
+                <div
+                    class="result-card key-result">
+
+
+                    <div class="result-heading">
+
+
+                        <div class="result-icon blue">
+                            ✓
+                        </div>
+
+
+                        <div>
+
+                            <h2>
+                                Key Points
+                            </h2>
+
+
+                            <p>
+                                Important information extracted
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div id="keyPoints"></div>
+
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- NEW DOCUMENT -->
+                <!-- ================================================= -->
+
+                <button
+                    type="button"
+                    id="newDocumentBtn"
+                    class="new-document-btn">
+
+                    ↻ Summarize Another Document
+
+                </button>
+
+
+            </section>
+
+
+        </main>
+
+
+        <!-- ================================================= -->
+        <!-- FOOTER -->
+        <!-- ================================================= -->
+
+        <footer>
+
+
+            <span>
+
+                Built with
+                <strong>Flask</strong>
+                &
+                <strong>Gemini AI</strong>
+
+            </span>
+
+
+            <span>
+
+                🔒 Your document is processed securely
+
+            </span>
+
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================================= -->
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+
+</body>
+
+</html>
